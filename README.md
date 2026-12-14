@@ -64,8 +64,7 @@ Or download and unzip the source from GitHub, then `cd` into the folder.
 ### 2. Run the installer
 
 ```bash
-chmod +x install.sh
-./install.sh
+chmod +x install.sh && ./install.sh
 ```
 
 The installer is safe to re-run; if it is interrupted, running it again resumes where it left off. It performs seven steps:
