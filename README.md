@@ -23,7 +23,7 @@ PLUTON is an automated pipeline for **non-invasive prenatal testing (NIPT)** dat
 
 PLUTON comes as a **Command-Line Interface (CLI)** for scripting and servers, and a **Graphical User Interface (GUI)** for routine use. The GUI runs the same CLI underneath, so a GUI run and a command-line run with the same settings give the same results.
 
-PLUTON was developed at the **Epigen BioInfo Lab**, Department of Genetic Engineering and Biotechnology, University of Dhaka, as part of an MS thesis (see [Background and validation](#background-and-validation)).
+PLUTON was developed at the **Epigen BioInfo Lab**, Department of Genetic Engineering and Biotechnology, University of Dhaka.
 
 ## Features
 
@@ -44,10 +44,8 @@ PLUTON was developed at the **Epigen BioInfo Lab**, Department of Genetic Engine
 |---|---|
 | Operating system | Linux or macOS (x86_64 or ARM). **Windows:** use WSL2 (Ubuntu) |
 | Python | Provided by the installer (a private Python 3.10 environment) |
-| Memory | 4 GB RAM minimum (the original validation ran on an 8 GB workstation, using about half) |
-| Disk space | ~12 GB free if the genome index must be downloaded; ~3 GB if you already have one |
-| Internet | Needed for the installer (tools, Picard, genome index) |
-| Other | `curl` or `wget` |
+| Memory | 8 GB RAM minimum |
+| Disk space | ~12 GB minimum |
 
 PLUTON analyses **single-end** reads (Bowtie 2 is run with `-U`).
 
@@ -62,17 +60,8 @@ cd PLUTON
 
 Or download and unzip the source from GitHub, then `cd` into the folder.
 
-### 2. Add the WisecondorX reference (recommended)
 
-The default reference is not downloadable, so place it in the source folder **before or after** installing:
-
-```
-PLUTON/reference/reference_dnasolution.npz
-```
-
-Or have the installer copy or download one for you with `--reference FILE|URL`. Without a default reference you can still pass one at run time with `-r FILE`.
-
-### 3. Run the installer
+### 2. Run the installer
 
 ```bash
 chmod +x install.sh
@@ -83,7 +72,7 @@ The installer is safe to re-run; if it is interrupted, running it again resumes 
 
 1. Checks your platform, tools (`curl`/`wget`) and free disk space
 2. Bootstraps **micromamba** (a small package manager)
-3. Creates the tool environment: Bowtie 2, SAMtools, OpenJDK 17, R + DNAcopy, WisecondorX, FastQC, MultiQC and Tk (this is the long step, ~1.5 GB)
+3. Creates the tool environment: Bowtie 2, SAMtools, OpenJDK 17, R + DNAcopy, WisecondorX, FastQC, MultiQC and Tk
 4. Installs PLUTON itself into that environment
 5. Downloads **Picard** (jar)
 6. Downloads and verifies the **hg38 Bowtie 2 index** (~3.5 GB, resumable), or detects and checks one you already have
@@ -171,7 +160,7 @@ pluton gui
 2. **FASTQ files:** add files or a whole folder (you will be asked whether to include subfolders).
 3. **Reference / output folder / threads / duplicate removal:** set as needed. The output folder can be an existing one or a new folder created from the window.
 4. Click **Check Setup** to run `pluton doctor`, then **Start Analysis**.
-5. Follow the progress on the Analysis screen (you can cancel any time), then review the results table.
+5. Follow the progress on the Analysis screen, then review the results table.
 
 Details are in [The GUI](#the-gui).
 
@@ -489,11 +478,7 @@ PLUTON/
     └── assets/                        logos and bundled Roboto fonts
 ```
 
-## Background and validation
-
-PLUTON automates the workflow developed in the MS thesis *"Development of PLUTON: A Rapid, Flexible and Fully Automated Pipeline for Non-Invasive Prenatal Testing Data Analysis to Improve Pregnancy Management"* (Md. Shafiqul Islam, University of Dhaka, 2022; supervisor Prof. Dr. ABM Md. Khademul Islam). In that work, tools for each step were benchmarked and combined. WisecondorX was chosen for aneuploidy detection, Bowtie 2 for alignment, and Picard for duplicate removal.
-
-| | Thesis data |
+| | Reference data |
 |---|---|
 | Sequencing | cfDNA on Ion GeneStudio (Ion Torrent), provided by DNA Solution Ltd., Bangladesh |
 | Reference | 23 euploid control samples (selected from 33 after QC) |
@@ -502,9 +487,7 @@ PLUTON automates the workflow developed in the MS thesis *"Development of PLUTON
 | Runtime | About 66 min 30 s for one 3.9 GB FASTQ on an 8 GB RAM workstation (original shell version, including QC) |
 
 **Please note:**
-- This was a small validation cohort. The thesis also saw spurious calls on chr12, 16, 20 and 22 because the reference had few samples, which is why PLUTON warns below 50 reference samples.
-- The runtime figure is from the original shell-script version; the current Python version streams alignment and sorting and will differ.
-- The current version of PLUTON uses WisecondorX 1.2.9 and a GRCh38 no-alt analysis set index, while the thesis used WisecondorX 1.2.4 and Ensembl GRCh38.p13.
+- This was a small validation cohort. The tool also saw spurious calls on chr12, 16, 20 and 22 because the reference had few samples, which is why PLUTON warns below 50 reference samples.
 
 ## Troubleshooting
 
@@ -563,12 +546,6 @@ Examples:
 Safety checks: the uninstaller refuses to remove a folder that does not look like a PLUTON install (no `config.toml`, `env/` or `install.log`), refuses system folders and your home directory, only deletes a launcher that `install.sh` generated, and stops if a PLUTON process is still running. Open a new terminal afterwards.
 
 `./install.sh --uninstall` still works and does the basic removal (launcher and prefix only).
-
-## Citation
-
-If you use PLUTON, please cite the thesis and the underlying tools, in particular WisecondorX (Raman *et al.*, 2019), Bowtie 2, SAMtools, Picard, FastQC and MultiQC.
-
-> Islam, M. S. (2022). *Development of PLUTON: A Rapid, Flexible and Fully Automated Pipeline for Non-Invasive Prenatal Testing Data Analysis to Improve Pregnancy Management.* MS thesis, Department of Genetic Engineering and Biotechnology, University of Dhaka.
 
 ## Contact
 
