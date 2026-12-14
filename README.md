@@ -54,8 +54,8 @@ PLUTON analyses **single-end** reads (Bowtie 2 is run with `-U`).
 ### 1. Get the source
 
 ```bash
-git clone https://github.com/epigen-bioinfolab/PLUTON
-cd PLUTON
+git clone https://github.com/epigen-bioinfolab/PLUTON_beta
+cd PLUTON_beta
 ```
 
 Or download and unzip the source from GitHub, then `cd` into the folder.
