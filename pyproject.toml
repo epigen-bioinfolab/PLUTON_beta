@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pluton-nipt"
+version = "1.1.0"
+description = "PLUTON: cross-PLatform aUtomated TOol for NIPT analysis (CLI)"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "LGPL-3.0-only" }
+dependencies = ["tomli>=2.0; python_version < '3.11'"]
+
+[project.scripts]
+pluton = "pluton.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+pluton = ["assets/*.png", "assets/fonts/*.ttf"]
